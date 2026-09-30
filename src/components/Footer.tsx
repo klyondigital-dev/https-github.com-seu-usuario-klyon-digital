@@ -1,76 +1,132 @@
-import Link from "next/link";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
+"use client";
+
+import React from "react";
+import { FaInstagram, FaWhatsapp, FaArrowUp, FaEnvelope } from "react-icons/fa6";
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-secondary text-text-main pt-16 pb-8 border-t border-accent-purple/20 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-accent-blue to-transparent opacity-50" />
-      
-      <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
-        <div>
-          <h2 className="text-3xl font-heading font-extrabold mb-4 text-white">
-            Klyon <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-purple to-accent-blue">Digital</span>
-          </h2>
-          <p className="text-text-light max-w-sm mb-6 leading-relaxed">
-            Escale suas vendas e automatize seus processos com a agência focada em performance absoluta.
+    <footer className="bg-[var(--bg-main)] text-[var(--text-primary)] pt-16 pb-8 border-t border-[var(--border-color)] relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-[#7c3aed] to-transparent opacity-50" />
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 relative z-10">
+        
+        {/* Brand Column */}
+        <div className="md:col-span-5">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#7c3aed] to-[#0ea5e9] flex items-center justify-center font-extrabold text-white text-lg shadow-md shadow-[#7c3aed]/20">
+              K
+            </div>
+            <span className="text-2xl font-extrabold tracking-tight font-heading">
+              KLYON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">DIGITAL</span>
+            </span>
+          </div>
+
+          <p className="text-sm text-[var(--text-secondary)] max-w-sm mb-6 leading-relaxed">
+            Aceleradora de alta performance especializada em tráfego pago, funis de conversão e automações para empresas que buscam escala previsível.
           </p>
-          <div className="flex gap-4">
-            <a href="https://www.instagram.com/klyon_digital" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-primary border border-accent-purple/30 text-accent-purple flex items-center justify-center hover:bg-accent-purple hover:text-white transition-all duration-300 shadow-[0_0_10px_rgba(157,78,221,0.2)]">
-              <FaInstagram size={20} />
+
+          <div className="flex gap-3">
+            <a
+              href="https://www.instagram.com/klyon_digital"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-xl glass-panel border border-[var(--border-color)] text-[#7c3aed] flex items-center justify-center hover:border-[#7c3aed] hover:scale-105 transition-all duration-300"
+              aria-label="Instagram da Klyon Digital"
+            >
+              <FaInstagram size={18} />
             </a>
-            <a href="https://wa.me/5518981290630" target="_blank" rel="noopener noreferrer" title="Fale no WhatsApp (DDD 18)" className="w-10 h-10 rounded-full bg-primary border border-accent-blue/30 text-accent-blue flex items-center justify-center hover:bg-accent-blue hover:text-primary transition-all duration-300 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
-              <FaWhatsapp size={20} />
+            <a
+              href="https://wa.me/5538991568703"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-xl glass-panel border border-[var(--border-color)] text-emerald-500 flex items-center justify-center hover:border-emerald-500 hover:scale-105 transition-all duration-300"
+              aria-label="WhatsApp da Klyon Digital (38)"
+            >
+              <FaWhatsapp size={18} />
             </a>
-            <a href="https://wa.me/5538997368504" target="_blank" rel="noopener noreferrer" title="Fale no WhatsApp (DDD 38)" className="w-10 h-10 rounded-full bg-primary border border-accent-blue/30 text-accent-blue flex items-center justify-center hover:bg-accent-blue hover:text-primary transition-all duration-300 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
-              <FaWhatsapp size={20} />
+            <a
+              href="https://wa.me/5538997368504"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-xl glass-panel border border-[var(--border-color)] text-emerald-500 flex items-center justify-center hover:border-emerald-500 hover:scale-105 transition-all duration-300"
+              aria-label="WhatsApp da Klyon Digital (38)"
+            >
+              <FaWhatsapp size={18} />
+            </a>
+            <a
+              href="mailto:klyondigital@gmail.com"
+              className="w-10 h-10 rounded-xl glass-panel border border-[var(--border-color)] text-[#0ea5e9] flex items-center justify-center hover:border-[#0ea5e9] hover:scale-105 transition-all duration-300"
+              aria-label="E-mail da Klyon Digital"
+            >
+              <FaEnvelope size={18} />
             </a>
           </div>
         </div>
-        
-        <div>
-          <h4 className="font-bold text-white uppercase tracking-widest text-sm mb-6">Aceleração</h4>
-          <ul className="space-y-3 text-text-light">
-            <li><Link href="#servicos" className="hover:text-accent-blue transition-colors">Nossos Serviços</Link></li>
-            <li><Link href="#agencia" className="hover:text-accent-blue transition-colors">Sobre a Agência</Link></li>
-            <li><Link href="#metodo" className="hover:text-accent-blue transition-colors">Como Trabalhamos</Link></li>
+
+        {/* Quick Nav Links (PT-BR) */}
+        <div className="md:col-span-3">
+          <h4 className="font-extrabold text-[var(--text-primary)] uppercase tracking-wider text-xs mb-4">
+            Navegação Rápida
+          </h4>
+          <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
+            <li><a href="#hero" className="hover:text-[#7c3aed] transition-colors">Início</a></li>
+            <li><a href="#social-proof" className="hover:text-[#7c3aed] transition-colors">Plataformas Dominadas</a></li>
+            <li><a href="#servicos" className="hover:text-[#7c3aed] transition-colors">Nossos Serviços</a></li>
+            <li><a href="#metodo" className="hover:text-[#7c3aed] transition-colors">Metodologia 4 Passos</a></li>
+            <li><a href="#contato" className="hover:text-[#7c3aed] transition-colors">Diagnóstico Gratuito</a></li>
           </ul>
         </div>
-        
-        <div>
-          <h4 className="font-bold text-white uppercase tracking-widest text-sm mb-6">Contato</h4>
-          <ul className="space-y-3 text-text-light">
-            <li className="flex items-center gap-2">
-              <FaWhatsapp className="text-accent-blue" />
-              <a href="https://wa.me/5518981290630" className="hover:text-accent-blue transition-colors">+55 18 98129-0630</a>
+
+        {/* Contact Info Column (PT-BR) */}
+        <div className="md:col-span-4">
+          <h4 className="font-extrabold text-[var(--text-primary)] uppercase tracking-wider text-xs mb-4">
+            Canais de Atendimento
+          </h4>
+          <ul className="space-y-3 text-xs text-[var(--text-secondary)]">
+            <li className="flex items-center gap-2.5">
+              <FaWhatsapp className="text-emerald-500" />
+              <a href="https://wa.me/5538991568703" target="_blank" rel="noopener noreferrer" className="hover:text-[#7c3aed] transition-colors">
+                +55 (38) 99156-8703
+              </a>
             </li>
-            <li className="flex items-center gap-2">
-              <FaWhatsapp className="text-accent-blue" />
-              <a href="https://wa.me/5538997368504" className="hover:text-accent-blue transition-colors">+55 38 99736-8504</a>
+            <li className="flex items-center gap-2.5">
+              <FaWhatsapp className="text-emerald-500" />
+              <a href="https://wa.me/5538997368504" target="_blank" rel="noopener noreferrer" className="hover:text-[#7c3aed] transition-colors">
+                +55 (38) 99736-8504
+              </a>
             </li>
-            <li className="flex items-center gap-2">
-              <FaInstagram className="text-accent-purple" />
-              <a href="https://www.instagram.com/klyon_digital" className="hover:text-accent-purple transition-colors">@klyon_digital</a>
+            <li className="flex items-center gap-2.5">
+              <FaEnvelope className="text-[#0ea5e9]" />
+              <a href="mailto:klyondigital@gmail.com" className="hover:text-[#7c3aed] transition-colors">
+                klyondigital@gmail.com
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <FaInstagram className="text-[#7c3aed]" />
+              <a href="https://www.instagram.com/klyon_digital" target="_blank" rel="noopener noreferrer" className="hover:text-[#7c3aed] transition-colors">
+                @klyon_digital
+              </a>
             </li>
           </ul>
         </div>
+
       </div>
-      
-      <div className="container mx-auto px-6 lg:px-12 mt-16 pt-8 border-t border-accent-purple/10 flex flex-col md:flex-row justify-between items-center text-sm text-text-light">
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 mt-12 pt-6 border-t border-[var(--border-color)] flex flex-col sm:flex-row justify-between items-center text-xs text-[var(--text-secondary)]">
         <p>&copy; {new Date().getFullYear()} Klyon Digital. Todos os direitos reservados.</p>
-        <p className="mt-4 md:mt-0 flex items-center gap-1">Dominando o digital.</p>
+
+        <button
+          onClick={scrollToTop}
+          className="mt-4 sm:mt-0 flex items-center gap-2 text-xs font-bold text-[#7c3aed] hover:underline"
+        >
+          <span>Voltar ao topo</span>
+          <FaArrowUp size={12} />
+        </button>
       </div>
-      
-      {/* WhatsApp Floating Button */}
-      <a
-        href="https://wa.me/5518981290630"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-accent-purple to-accent-blue p-[2px] rounded-full z-50 hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_rgba(0,240,255,0.4)]"
-      >
-        <div className="w-full h-full bg-primary rounded-full flex items-center justify-center">
-          <FaWhatsapp size={32} className="text-accent-blue" />
-        </div>
-      </a>
     </footer>
   );
 }

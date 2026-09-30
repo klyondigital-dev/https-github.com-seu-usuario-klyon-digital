@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import Script from "next/script";
+import { ThemeProvider } from "@/components/ThemeContext";
 import "./globals.css";
 
 const space = Space_Grotesk({
@@ -102,7 +103,8 @@ export default function RootLayout({
               "@type": "MarketingAgency",
               "name": "Klyon Digital",
               "url": "https://klyondigital.com.br",
-              "telephone": ["+5518981290630", "+5538997368504"],
+              "telephone": ["+5538991568703", "+5538997368504"],
+              "email": "klyondigital@gmail.com",
               "description": "Agência de marketing de alta performance especializada em tráfego pago, criação de sites, landing pages e automações de vendas.",
               "address": {
                 "@type": "PostalAddress",
@@ -160,7 +162,9 @@ export default function RootLayout({
             }
           `}
         </Script>
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

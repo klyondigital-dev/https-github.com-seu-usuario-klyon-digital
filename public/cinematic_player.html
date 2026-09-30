@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klyon Digital - 8K Cinematic Commercial Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #07090e;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Container Header */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* Video Frame Viewport */
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Scene Layers */
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scene-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform 6s ease-out;
+    }
+    .scene.active .scene-img {
+      transform: scale(1);
+    }
+
+    /* 35mm Lens Camera Movements */
+    .scene[data-motion="macro-zoom"].active .scene-img {
+      animation: macroZoomIn 7s ease-out forwards;
+    }
+    .scene[data-motion="smooth-track"].active .scene-img {
+      animation: smoothTrackUp 7s ease-out forwards;
+    }
+    .scene[data-motion="pan-right"].active .scene-img {
+      animation: kenBurnsPanRight 7s ease-out forwards;
+    }
+
+    @keyframes macroZoomIn {
+      0% { transform: scale(1.15) translate(1%, 1%); }
+      100% { transform: scale(1.02) translate(0, 0); }
+    }
+    @keyframes smoothTrackUp {
+      0% { transform: scale(1.08) translateY(2%); }
+      100% { transform: scale(1.08) translateY(-2%); }
+    }
+    @keyframes kenBurnsPanRight {
+      0% { transform: scale(1.06) translateX(-1%); }
+      100% { transform: scale(1.06) translateX(1%); }
+    }
+
+    /* Scene 1 Typing Bar Overlay */
+    .search-overlay {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75%;
+      max-width: 580px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 30px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+    }
+    .scene.active .search-overlay {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: #6b7280;
+    }
+    .search-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #111827;
+      letter-spacing: 0.5px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .search-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 22px;
+      background: #2563eb;
+      animation: blink 0.8s infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Simulated Mouse Cursor & Ripple */
+    .animated-cursor {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff" stroke="%23000000" stroke-width="1.5"><path d="M3 3l7 18 3-7 7-3L3 3z"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 50;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+      opacity: 0;
+      transition: top 2.2s cubic-bezier(0.25, 1, 0.5, 1), left 2.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+    }
+    .animated-cursor.clicking {
+      transform: scale(0.82);
+    }
+    .click-ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #10b981;
+      background: rgba(16, 185, 129, 0.35);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 49;
+    }
+    .click-ripple.animate {
+      animation: ripple 0.6s ease-out forwards;
+    }
+    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+
+    /* Scene 5: WhatsApp Chat Window Overlay */
+    .chat-popup {
+      position: absolute;
+      bottom: 12%;
+      right: 8%;
+      width: 340px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 30;
+    }
+    .chat-popup.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .chat-header {
+      background: linear-gradient(90deg, #059669, #10b981);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .chat-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .chat-status {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+    .chat-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-bubble {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+      align-self: flex-start;
+      max-width: 90%;
+    }
+
+    /* Lighting Vignette */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 120px rgba(0,0,0,0.65);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .watermark {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #34d399;
+      z-index: 30;
+    }
+    .watermark-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Scene Caption Overlay */
+    .scene-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      padding: 12px 20px;
+      border-radius: 14px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 440px;
+    }
+    .caption-step {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .caption-text {
+      font-size: 0.95rem;
+      color: #f3f4f6;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Control Panel */
+    .controls-panel {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #34d399, #60a5fa);
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+
+    .buttons-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .primary-btn {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .primary-btn:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    .scene-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .nav-dot {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-dot:hover, .nav-dot.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    .audio-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #94a3b8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .audio-btn.active {
+      color: #34d399;
+      border-color: #34d399;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">8K PHOTOREALISTIC COMMERCIAL REEL</div>
+    <h1 class="title">Klyon Digital - High-End Commercial</h1>
+    <p class="subtitle">35mm Lens • Corporate Lighting • Seamless 5-Scene Customer Journey</p>
+  </div>
+
+  <!-- Video Viewport -->
+  <div class="video-viewport" id="viewport">
+    <div class="vignette"></div>
+
+    <div class="watermark">
+      <div class="watermark-dot"></div>
+      <span>8K CINEMATIC</span>
+    </div>
+
+    <!-- Scene 1: Over-the-shoulder MacBook Typing -->
+    <div class="scene active" id="scene-1" data-motion="macro-zoom">
+      <img src="images/v2_scene1.png" alt="Professional woman typing Klyon Digital on MacBook" class="scene-img">
+      <div class="search-overlay">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <span class="search-text" id="typed-text"></span><span class="search-cursor"></span>
+      </div>
+    </div>
+
+    <!-- Scene 2: Google Search Result Click -->
+    <div class="scene" id="scene-2" data-motion="pan-right">
+      <img src="images/v2_scene2.png" alt="Google Search top result Klyon Digital Marketing de Performance" class="scene-img">
+    </div>
+
+    <!-- Scene 3: Website Scrolling & High-Tech Graphics -->
+    <div class="scene" id="scene-3" data-motion="smooth-track">
+      <img src="images/v2_scene3.png" alt="Scrolling klyondigital.com.br website interface" class="scene-img">
+    </div>
+
+    <!-- Scene 4: Hand Clicking WhatsApp Floating Button -->
+    <div class="scene" id="scene-4" data-motion="macro-zoom">
+      <img src="images/v2_scene4.png" alt="Hand reaching for mouse clicking glowing green WhatsApp button" class="scene-img">
+    </div>
+
+    <!-- Scene 5: WhatsApp Chat Window & Smiling Reflection -->
+    <div class="scene" id="scene-5" data-motion="pan-right">
+      <img src="images/v2_scene5.png" alt="Person smiling warmly with WhatsApp chat screen glow" class="scene-img">
+      <div class="chat-popup" id="chat-popup">
+        <div class="chat-header">
+          <div class="chat-avatar">K</div>
+          <div>
+            <div class="chat-title">Klyon Digital</div>
+            <div class="chat-status">Atendimento Online</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="chat-bubble">Olá! 👋 Como podemos acelerar o crescimento e as vendas da sua empresa hoje?</div>
+          <div class="chat-bubble" style="align-self: flex-end; background: #059669; color: #fff;">Quero conhecer os planos de Marketing de Performance! 🚀</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Mouse Cursor & Ripple -->
+    <div class="animated-cursor" id="cursor"></div>
+    <div class="click-ripple" id="ripple"></div>
+
+    <!-- Captions -->
+    <div class="scene-caption">
+      <span class="caption-step" id="caption-step">SCENE 1 DE 5</span>
+      <span class="caption-text" id="caption-text">Over-the-shoulder da profissional no escritório com MacBook, zoom macro na digitação de 'Klyon Digital'.</span>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div class="controls-panel">
+    <div class="timeline-container" id="timeline" onclick="seekTimeline(event)">
+      <div class="timeline-bar" id="timeline-bar"></div>
+    </div>
+    <div class="buttons-row">
+      <button class="primary-btn" id="play-btn" onclick="togglePlay()">
+        <span id="play-icon">⏸ Pause</span>
+      </button>
+
+      <div class="scene-nav">
+        <button class="nav-dot active" onclick="jumpToScene(1)">1. Digitação</button>
+        <button class="nav-dot" onclick="jumpToScene(2)">2. Resultado Google</button>
+        <button class="nav-dot" onclick="jumpToScene(3)">3. Website klyondigital</button>
+        <button class="nav-dot" onclick="jumpToScene(4)">4. Clique WhatsApp</button>
+        <button class="nav-dot" onclick="jumpToScene(5)">5. Chat & Sorriso</button>
+      </div>
+
+      <button class="audio-btn" id="audio-btn" onclick="toggleAudio()">🔊 Áudio SFX</button>
+    </div>
+  </div>
+
+  <script>
+    const totalDuration = 25; // 25s full commercial reel
+    let currentTime = 0;
+    let isPlaying = true;
+    let audioEnabled = false;
+    let timerId = null;
+
+    const captions = [
+      { step: "SCENE 1 DE 5", text: "Close-up sobre o ombro: Profissional digita 'Klyon Digital' na busca do Google no MacBook." },
+      { step: "SCENE 2 DE 5", text: "Cursor desliza com movimento natural e clica em 'Klyon Digital | Marketing de Performance'." },
+      { step: "SCENE 3 DE 5", text: "Transição perfeita rolando pelo site klyondigital.com.br com gráficos modernos e dados de ROI." },
+      { step: "SCENE 4 DE 5", text: "A mão alcança o mouse e clica no botão flutuante verde brilhante do WhatsApp." },
+      { step: "SCENE 5 DE 5", text: "A tela exibe o chat do WhatsApp e a profissional sorri com o brilho suave da tela." }
+    ];
+
+    // Sound FX Synth
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(freq = 440, duration = 0.08) {
+      if (!audioEnabled || audioCtx.state === 'suspended') return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audio-btn');
+      if (audioEnabled) {
+        audioCtx.resume();
+        btn.classList.add('active');
+        btn.innerText = "🔊 SFX Ativado";
+      } else {
+        btn.classList.remove('active');
+        btn.innerText = "🔇 SFX Desativado";
+      }
+    }
+
+    // Typing effect for Scene 1
+    let typedIndex = 0;
+    const searchText = "Klyon Digital";
+    function animateTyping() {
+      const typedEl = document.getElementById('typed-text');
+      if (typedIndex < searchText.length) {
+        typedEl.innerText += searchText.charAt(typedIndex);
+        typedIndex++;
+        playBeep(640, 0.04);
+        setTimeout(animateTyping, 170);
+      }
+    }
+
+    // Cursor animations for Scene 2 & Scene 4
+    const cursorEl = document.getElementById('cursor');
+    const rippleEl = document.getElementById('ripple');
+
+    function animateCursorScene2() {
+      cursorEl.style.opacity = '1';
+      cursorEl.style.left = '75%';
+      cursorEl.style.top = '65%';
+      setTimeout(() => {
+        cursorEl.style.left = '45%';
+        cursorEl.style.top = '38%';
+        setTimeout(() => {
+          triggerClick(45, 38);
+        }, 1100);
+      }, 300);
+    }
+
+    function animateCursorScene4() {
+      cursorEl.style.opacity = '1';
+      cursorEl.style.left = '25%';
+      cursorEl.style.top = '75%';
+      setTimeout(() => {
+        cursorEl.style.left = '82%';
+        cursorEl.style.top = '82%';
+        setTimeout(() => {
+          triggerClick(82, 82);
+        }, 1100);
+      }, 300);
+    }
+
+    function hideCursor() {
+      cursorEl.style.opacity = '0';
+    }
+
+    function triggerClick(leftPct, topPct) {
+      cursorEl.classList.add('clicking');
+      rippleEl.style.left = leftPct + '%';
+      rippleEl.style.top = topPct + '%';
+      rippleEl.classList.remove('animate');
+      void rippleEl.offsetWidth;
+      rippleEl.classList.add('animate');
+      playBeep(920, 0.12);
+      setTimeout(() => { cursorEl.classList.remove('clicking'); }, 200);
+    }
+
+    // Chat popup for Scene 5
+    function animateChatPopup() {
+      const popup = document.getElementById('chat-popup');
+      popup.classList.remove('visible');
+      setTimeout(() => {
+        popup.classList.add('visible');
+        playBeep(800, 0.15);
+      }, 500);
+    }
+
+    let activeSceneNum = 1;
+    function updateSceneState(sceneNum) {
+      if (activeSceneNum === sceneNum) return;
+      activeSceneNum = sceneNum;
+
+      hideCursor();
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-dot').forEach((d, i) => {
+        if (i === sceneNum - 1) d.classList.add('active');
+        else d.classList.remove('active');
+      });
+
+      const targetScene = document.getElementById(`scene-${sceneNum}`);
+      targetScene.classList.add('active');
+
+      document.getElementById('caption-step').innerText = captions[sceneNum - 1].step;
+      document.getElementById('caption-text').innerText = captions[sceneNum - 1].text;
+
+      if (sceneNum === 1) {
+        document.getElementById('typed-text').innerText = "";
+        typedIndex = 0;
+        setTimeout(animateTyping, 500);
+      } else if (sceneNum === 2) {
+        animateCursorScene2();
+      } else if (sceneNum === 4) {
+        animateCursorScene4();
+      } else if (sceneNum === 5) {
+        animateChatPopup();
+      }
+    }
+
+    function tick() {
+      if (!isPlaying) return;
+      currentTime += 0.1;
+      if (currentTime >= totalDuration) {
+        currentTime = 0;
+      }
+      
+      const pct = (currentTime / totalDuration) * 100;
+      document.getElementById('timeline-bar').style.width = pct + '%';
+
+      let nextScene = 1;
+      if (currentTime >= 20) nextScene = 5;
+      else if (currentTime >= 15) nextScene = 4;
+      else if (currentTime >= 10) nextScene = 3;
+      else if (currentTime >= 5) nextScene = 2;
+
+      updateSceneState(nextScene);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const playIcon = document.getElementById('play-icon');
+      if (isPlaying) {
+        playIcon.innerText = "⏸ Pause";
+        timerId = setInterval(tick, 100);
+      } else {
+        playIcon.innerText = "▶ Play";
+        clearInterval(timerId);
+      }
+    }
+
+    function jumpToScene(num) {
+      currentTime = (num - 1) * 5;
+      document.getElementById('timeline-bar').style.width = ((currentTime / totalDuration) * 100) + '%';
+      updateSceneState(num);
+    }
+
+    function seekTimeline(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = clickX / rect.width;
+      currentTime = pct * totalDuration;
+      tick();
+    }
+
+    // Start playback
+    setTimeout(animateTyping, 800);
+    timerId = setInterval(tick, 100);
+  </script>
+</body>
+</html>
