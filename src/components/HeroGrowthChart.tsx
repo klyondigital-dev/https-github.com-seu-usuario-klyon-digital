@@ -16,21 +16,21 @@ export default function HeroGrowthChart() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-xl mx-auto rounded-3xl p-6 sm:p-8 glass-panel shadow-[0_20px_50px_rgba(124,58,237,0.15)] border border-[var(--border-color)] overflow-hidden group">
+    <div className="relative w-full max-w-xl mx-auto rounded-3xl p-6 sm:p-8 glass-panel shadow-[0_20px_50px_rgba(30, 109, 255,0.15)] border border-[var(--border-color)] overflow-hidden group">
       {/* Dynamic Ambient Glow Lights (Purple & Blue) */}
-      <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#7c3aed]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
-      <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-[#0ea5e9]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#1e6dff]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
+      <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-[#19c6ff]/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Info Bar */}
       <div className="flex items-center justify-between pb-6 mb-6 border-b border-[var(--border-color)]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#7c3aed]/10 border border-[#7c3aed]/30 flex items-center justify-center text-[#7c3aed]">
+          <div className="w-10 h-10 rounded-2xl bg-[#1e6dff]/10 border border-[#1e6dff]/30 flex items-center justify-center text-[#1e6dff]">
             <FaChartLine size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#7c3aed]">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1e6dff]">
                 Otimização de Tráfego ao Vivo
               </span>
             </div>
@@ -55,7 +55,7 @@ export default function HeroGrowthChart() {
             key={conversionRate}
             initial={{ opacity: 0.8, y: -2 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-2xl sm:text-3xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#0ea5e9]"
+            className="text-2xl sm:text-3xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] via-[#19c6ff] to-[#19c6ff]"
           >
             {conversionRate}% Conversão
           </motion.span>
@@ -70,17 +70,17 @@ export default function HeroGrowthChart() {
       <div className="relative h-44 sm:h-52 w-full my-4">
         <svg
           viewBox="0 0 500 200"
-          className="w-full h-full overflow-visible drop-shadow-[0_10px_20px_rgba(124,58,237,0.2)]"
+          className="w-full h-full overflow-visible drop-shadow-[0_10px_20px_rgba(30, 109, 255,0.2)]"
         >
           <defs>
             <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#1e6dff" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#19c6ff" stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#7c3aed" />
-              <stop offset="50%" stopColor="#a855f7" />
-              <stop offset="100%" stopColor="#0ea5e9" />
+              <stop offset="0%" stopColor="#1e6dff" />
+              <stop offset="50%" stopColor="#19c6ff" />
+              <stop offset="100%" stopColor="#19c6ff" />
             </linearGradient>
           </defs>
 
@@ -108,11 +108,11 @@ export default function HeroGrowthChart() {
           />
 
           {/* Dynamic Data Pulsing Nodes */}
-          <circle cx="200" cy="110" r="6" fill="#7c3aed" className="animate-ping" />
-          <circle cx="200" cy="110" r="5" fill="#7c3aed" />
+          <circle cx="200" cy="110" r="6" fill="#1e6dff" className="animate-ping" />
+          <circle cx="200" cy="110" r="5" fill="#1e6dff" />
 
-          <circle cx="400" cy="40" r="6" fill="#0ea5e9" className="animate-ping" />
-          <circle cx="400" cy="40" r="5" fill="#0ea5e9" />
+          <circle cx="400" cy="40" r="6" fill="#19c6ff" className="animate-ping" />
+          <circle cx="400" cy="40" r="5" fill="#19c6ff" />
 
           <circle cx="500" cy="20" r="8" fill="#38bdf8" />
         </svg>
@@ -129,9 +129,9 @@ export default function HeroGrowthChart() {
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-4 right-4 glass-panel px-3.5 py-2 rounded-xl text-xs font-bold text-white border border-[#7c3aed]/40 flex items-center gap-2 shadow-xl"
+          className="absolute bottom-4 right-4 glass-panel px-3.5 py-2 rounded-xl text-xs font-bold text-white border border-[#1e6dff]/40 flex items-center gap-2 shadow-xl"
         >
-          <div className="w-2 h-2 rounded-full bg-[#7c3aed] animate-ping" />
+          <div className="w-2 h-2 rounded-full bg-[#1e6dff] animate-ping" />
           <span>Leads Qualificados no WhatsApp</span>
         </motion.div>
       </div>
@@ -139,10 +139,10 @@ export default function HeroGrowthChart() {
       {/* Footer Features summary */}
       <div className="grid grid-cols-3 gap-2 pt-4 border-t border-[var(--border-color)] text-center text-[11px] font-medium text-[var(--text-secondary)]">
         <div className="flex items-center justify-center gap-1">
-          <FaUserCheck className="text-[#7c3aed]" /> <span>Públicos Validados</span>
+          <FaUserCheck className="text-[#1e6dff]" /> <span>Públicos Validados</span>
         </div>
         <div className="flex items-center justify-center gap-1">
-          <FaChartLine className="text-[#0ea5e9]" /> <span>Meta & Google Ads</span>
+          <FaChartLine className="text-[#19c6ff]" /> <span>Meta & Google Ads</span>
         </div>
         <div className="flex items-center justify-center gap-1">
           <FaCheck className="text-emerald-500" /> <span>Previsibilidade</span>

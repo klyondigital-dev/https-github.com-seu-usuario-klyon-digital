@@ -129,7 +129,7 @@ export default function RootLayout({
                 "Automação de Vendas"
               ],
               "sameAs": [
-                "https://www.instagram.com/klyon_digital"
+                "https://www.instagram.com/klyondigital"
               ],
               "priceRange": "$$$",
               "hasOfferCatalog": {

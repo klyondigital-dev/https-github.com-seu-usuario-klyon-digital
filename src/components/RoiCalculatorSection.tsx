@@ -57,19 +57,19 @@ export default function RoiCalculatorSection() {
   return (
     <section id="simulador" className="py-24 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative overflow-hidden">
       {/* Ambient Lights */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#7c3aed]/15 to-[#0ea5e9]/15 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#1e6dff]/15 to-[#19c6ff]/15 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* Title Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7] text-xs font-extrabold uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff] text-xs font-extrabold uppercase tracking-widest mb-4">
             <FaCalculator /> Ferramenta Interativa
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold font-heading mb-4 leading-tight">
             Simulador de Potencial de{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]">
               Retorno com Tráfego
             </span>
           </h2>
@@ -87,7 +87,7 @@ export default function RoiCalculatorSection() {
               
               {/* Segment Selector */}
               <div>
-                <label className="block text-xs font-extrabold uppercase tracking-widest text-[#7c3aed] mb-3">
+                <label className="block text-xs font-extrabold uppercase tracking-widest text-[#1e6dff] mb-3">
                   1. Selecione o segmento da sua empresa:
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -98,7 +98,7 @@ export default function RoiCalculatorSection() {
                       onClick={() => setSelectedSegment(seg)}
                       className={`p-3 rounded-xl border text-left text-xs font-bold transition-all ${
                         selectedSegment.id === seg.id
-                          ? "bg-gradient-to-r from-[#7c3aed]/20 to-[#0ea5e9]/20 border-[#7c3aed] text-[var(--text-primary)] shadow-sm"
+                          ? "bg-gradient-to-r from-[#1e6dff]/20 to-[#19c6ff]/20 border-[#1e6dff] text-[var(--text-primary)] shadow-sm"
                           : "bg-[var(--bg-main)] border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--text-muted)]"
                       }`}
                     >
@@ -114,7 +114,7 @@ export default function RoiCalculatorSection() {
                   <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
                     2. Quanto você pretende investir em anúncios/mês?
                   </label>
-                  <span className="text-lg font-extrabold font-heading text-[#7c3aed]">
+                  <span className="text-lg font-extrabold font-heading text-[#1e6dff]">
                     {formatCurrency(adSpend)}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export default function RoiCalculatorSection() {
                   step={500}
                   value={adSpend}
                   onChange={(e) => setAdSpend(Number(e.target.value))}
-                  className="w-full h-2 bg-[var(--bg-card)] rounded-lg appearance-none cursor-pointer accent-[#7c3aed]"
+                  className="w-full h-2 bg-[var(--bg-card)] rounded-lg appearance-none cursor-pointer accent-[#1e6dff]"
                 />
                 <div className="flex justify-between text-[10px] text-[var(--text-muted)] mt-1.5 font-semibold">
                   <span>R$ 1.000/mês</span>
@@ -140,7 +140,7 @@ export default function RoiCalculatorSection() {
                   <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
                     3. Qual o ticket médio de venda/serviço?
                   </label>
-                  <span className="text-lg font-extrabold font-heading text-[#0ea5e9]">
+                  <span className="text-lg font-extrabold font-heading text-[#19c6ff]">
                     {formatCurrency(ticketValue)}
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export default function RoiCalculatorSection() {
                   step={100}
                   value={ticketValue}
                   onChange={(e) => setTicketValue(Number(e.target.value))}
-                  className="w-full h-2 bg-[var(--bg-card)] rounded-lg appearance-none cursor-pointer accent-[#0ea5e9]"
+                  className="w-full h-2 bg-[var(--bg-card)] rounded-lg appearance-none cursor-pointer accent-[#19c6ff]"
                 />
                 <div className="flex justify-between text-[10px] text-[var(--text-muted)] mt-1.5 font-semibold">
                   <span>R$ 200</span>
@@ -164,11 +164,11 @@ export default function RoiCalculatorSection() {
 
             {/* Right Output Column: Live Calculated Simulation */}
             <div className="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-main)] relative overflow-hidden flex flex-col justify-between h-full">
-              <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#7c3aed]/20 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#1e6dff]/20 rounded-full blur-2xl pointer-events-none" />
 
               <div>
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[var(--border-color)]">
-                  <span className="text-xs font-extrabold uppercase tracking-widest text-[#7c3aed]">
+                  <span className="text-xs font-extrabold uppercase tracking-widest text-[#1e6dff]">
                     Projeção de Performance
                   </span>
                   <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
@@ -181,7 +181,7 @@ export default function RoiCalculatorSection() {
                   {/* Metric 1: Leads */}
                   <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)]">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#7c3aed] flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-lg bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#1e6dff] flex items-center justify-center">
                         <FaBullseye />
                       </div>
                       <div>
@@ -194,7 +194,7 @@ export default function RoiCalculatorSection() {
                   {/* Metric 2: Clients */}
                   <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)]">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 text-[#0ea5e9] flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-lg bg-[#19c6ff]/10 border border-[#19c6ff]/30 text-[#19c6ff] flex items-center justify-center">
                         <FaUserCheck />
                       </div>
                       <div>
@@ -205,7 +205,7 @@ export default function RoiCalculatorSection() {
                   </div>
 
                   {/* Metric 3: Total Estimated Revenue */}
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-[#7c3aed]/15 to-[#0ea5e9]/15 border border-[#7c3aed]/40">
+                  <div className="p-4 rounded-xl bg-gradient-to-r from-[#1e6dff]/15 to-[#19c6ff]/15 border border-[#1e6dff]/40">
                     <span className="text-[11px] text-[var(--text-secondary)] font-semibold block mb-1">
                       Potencial Bruto de Retorno
                     </span>
@@ -213,7 +213,7 @@ export default function RoiCalculatorSection() {
                       key={estimatedRevenue}
                       initial={{ scale: 0.95, opacity: 0.8 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="text-2xl sm:text-3xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#0ea5e9]"
+                      className="text-2xl sm:text-3xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] via-[#19c6ff] to-[#19c6ff]"
                     >
                       {formatCurrency(estimatedRevenue)}
                     </motion.div>
@@ -227,7 +227,7 @@ export default function RoiCalculatorSection() {
               {/* Action Button */}
               <button
                 onClick={handleWhatsappLead}
-                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#7c3aed]/25 hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 group"
+                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#1e6dff]/25 hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 group"
               >
                 <FaWhatsapp size={16} />
                 <span>Validar Estudo no WhatsApp</span>

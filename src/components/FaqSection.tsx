@@ -35,7 +35,7 @@ export default function FaqSection() {
     <section className="py-24 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-4xl">
         <AnimatedSection className="text-center mb-16">
-          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#7c3aed] mb-2 block">
+          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
             Dúvidas Frequentes
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-[var(--text-primary)]">
@@ -48,14 +48,14 @@ export default function FaqSection() {
             <AnimatedSection key={index} delay={0.1 * index}>
               <div 
                 className={`glass-panel border rounded-2xl overflow-hidden transition-all duration-300 ${
-                  openIndex === index ? "border-[#7c3aed] shadow-md shadow-[#7c3aed]/15" : "border-[var(--border-color)] hover:border-[var(--text-muted)]"
+                  openIndex === index ? "border-[#1e6dff] shadow-md shadow-[#1e6dff]/15" : "border-[var(--border-color)] hover:border-[var(--text-muted)]"
                 }`}
               >
                 <button
                   onClick={() => toggleFaq(index)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
                 >
-                  <span className={`font-bold text-base sm:text-lg ${openIndex === index ? 'text-[#7c3aed]' : 'text-[var(--text-primary)]'}`}>
+                  <span className={`font-bold text-base sm:text-lg ${openIndex === index ? 'text-[#1e6dff]' : 'text-[var(--text-primary)]'}`}>
                     {faq.question}
                   </span>
                   <motion.div
@@ -63,7 +63,7 @@ export default function FaqSection() {
                     transition={{ duration: 0.3 }}
                     className="w-8 h-8 rounded-full bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center shrink-0 ml-4"
                   >
-                    <FaChevronDown className={openIndex === index ? "text-[#7c3aed]" : "text-[var(--text-muted)]"} />
+                    <FaChevronDown className={openIndex === index ? "text-[#1e6dff]" : "text-[var(--text-muted)]"} />
                   </motion.div>
                 </button>
                 

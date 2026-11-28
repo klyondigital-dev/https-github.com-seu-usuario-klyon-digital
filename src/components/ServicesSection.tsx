@@ -32,7 +32,7 @@ export default function ServicesSection() {
   const services: ServiceItem[] = [
     {
       id: "trafego-pago",
-      icon: <FaChartLine size={24} className="text-[#7c3aed]" />,
+      icon: <FaChartLine size={24} className="text-[#1e6dff]" />,
       category: "trafego",
       title: "Gestão de Tráfego Pago",
       badge: "Alta Performance",
@@ -48,7 +48,7 @@ export default function ServicesSection() {
     },
     {
       id: "seo-posicionamento",
-      icon: <FaMagnifyingGlassChart size={24} className="text-[#0ea5e9]" />,
+      icon: <FaMagnifyingGlassChart size={24} className="text-[#19c6ff]" />,
       category: "trafego",
       title: "SEO & Busca Orgânica",
       badge: "Autoridade no Google",
@@ -136,18 +136,18 @@ export default function ServicesSection() {
   return (
     <section id="servicos" className="py-24 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative">
       {/* Background Subtle Gradient */}
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-[#7c3aed]/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-96 h-96 bg-[#1e6dff]/10 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* Header Title */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#7c3aed] mb-2 block">
+          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
             Nossas Soluções Especializadas
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold font-heading mb-4 leading-tight">
             Serviços Desenhados Para{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]">
               Aceleração Digital
             </span>
           </h2>
@@ -171,7 +171,7 @@ export default function ServicesSection() {
                 onClick={() => setActiveCategory(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all duration-300 ${
                   activeCategory === tab.id
-                    ? "bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] text-white shadow-md shadow-[#7c3aed]/25"
+                    ? "bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] text-white shadow-md shadow-[#1e6dff]/25"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
                 }`}
               >
@@ -194,11 +194,11 @@ export default function ServicesSection() {
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 onMouseEnter={() => setHoveredCard(service.id)}
                 onMouseLeave={() => setHoveredCard(null)}
-                className="group relative glass-panel p-8 rounded-3xl border border-[var(--border-color)] transition-all duration-300 hover:border-[#7c3aed]/60 hover:shadow-[0_15px_40px_rgba(124,58,237,0.15)] hover:-translate-y-2 flex flex-col justify-between overflow-hidden"
+                className="group relative glass-panel p-8 rounded-3xl border border-[var(--border-color)] transition-all duration-300 hover:border-[#1e6dff]/60 hover:shadow-[0_15px_40px_rgba(30, 109, 255,0.15)] hover:-translate-y-2 flex flex-col justify-between overflow-hidden"
               >
                 {/* Hover Ambient Light Highlight */}
                 <div
-                  className={`absolute -top-20 -right-20 w-40 h-40 bg-[#7c3aed]/20 rounded-full blur-2xl pointer-events-none transition-opacity duration-300 ${
+                  className={`absolute -top-20 -right-20 w-40 h-40 bg-[#1e6dff]/20 rounded-full blur-2xl pointer-events-none transition-opacity duration-300 ${
                     hoveredCard === service.id ? "opacity-100 scale-125" : "opacity-0"
                   }`}
                 />
@@ -206,17 +206,17 @@ export default function ServicesSection() {
                 <div>
                   {/* Top Bar with Icon & Badge */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-[#7c3aed]/50 transition-all duration-300">
+                    <div className="w-14 h-14 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-[#1e6dff]/50 transition-all duration-300">
                       {service.icon}
                     </div>
 
-                    <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7]">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff]">
                       {service.badge}
                     </span>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-extrabold font-heading text-[var(--text-primary)] mb-3 group-hover:text-[#7c3aed] transition-colors">
+                  <h3 className="text-xl font-extrabold font-heading text-[var(--text-primary)] mb-3 group-hover:text-[#1e6dff] transition-colors">
                     {service.title}
                   </h3>
 
@@ -239,13 +239,13 @@ export default function ServicesSection() {
 
                 {/* Bottom Highlight Metric & CTA */}
                 <div className="pt-4 border-t border-[var(--border-color)] flex items-center justify-between mt-auto">
-                  <span className="text-xs font-extrabold text-[#7c3aed]">
+                  <span className="text-xs font-extrabold text-[#1e6dff]">
                     {service.metricsHighlight}
                   </span>
 
                   <a
                     href="#contato"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] group-hover:text-[#7c3aed] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] group-hover:text-[#1e6dff] transition-colors"
                   >
                     <span>Solicitar</span>
                     <FaArrowRight className="group-hover:translate-x-1 transition-transform" />

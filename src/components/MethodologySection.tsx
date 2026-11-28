@@ -29,7 +29,7 @@ export default function MethodologySection() {
       number: "01",
       title: "Diagnóstico 360°",
       subtitle: "Análise Inicial & Mapeamento",
-      icon: <FaMagnifyingGlass size={22} className="text-[#7c3aed]" />,
+      icon: <FaMagnifyingGlass size={22} className="text-[#1e6dff]" />,
       description:
         "Analisamos a presença digital da sua empresa, mercado concorrente e estrutura atual de anúncios. Identificamos os pontos exatos de otimização e o caminho estratégico para captação de clientes.",
       deliverables: [
@@ -43,7 +43,7 @@ export default function MethodologySection() {
       number: "02",
       title: "Estratégia & Arquitetura",
       subtitle: "Planejamento de Mídia & Criativos",
-      icon: <FaChess size={22} className="text-[#0ea5e9]" />,
+      icon: <FaChess size={22} className="text-[#19c6ff]" />,
       description:
         "Elaboramos o plano de aquisição completo: definição de públicos, desenvolvimento de landing page otimizada, criação de criativos para anúncios e copywriting voltado à persuasão.",
       deliverables: [
@@ -86,18 +86,18 @@ export default function MethodologySection() {
   return (
     <section id="metodo" className="py-24 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative overflow-hidden">
       {/* Background Ambient Parallax Lights */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#7c3aed]/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#1e6dff]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* Title Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#7c3aed] mb-2 block">
+          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
             Método de Atuação
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold font-heading mb-4 leading-tight">
             Metodologia Klyon em{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]">
               4 Passos Estratégicos
             </span>
           </h2>
@@ -115,7 +115,7 @@ export default function MethodologySection() {
                 onClick={() => setActiveStep(idx)}
                 className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
                   activeStep === idx
-                    ? "glass-panel border-[#7c3aed] shadow-lg shadow-[#7c3aed]/15"
+                    ? "glass-panel border-[#1e6dff] shadow-lg shadow-[#1e6dff]/15"
                     : "glass-panel border-[var(--border-color)] hover:border-[var(--text-secondary)] opacity-70 hover:opacity-100"
                 }`}
               >
@@ -123,12 +123,12 @@ export default function MethodologySection() {
                 {activeStep === idx && (
                   <motion.div
                     layoutId="activeTimelineBar"
-                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]"
+                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]"
                   />
                 )}
 
                 <div className="flex items-center justify-between mb-3">
-                  <span className={`text-2xl font-extrabold font-heading ${activeStep === idx ? "text-[#7c3aed]" : "text-[var(--text-muted)]"}`}>
+                  <span className={`text-2xl font-extrabold font-heading ${activeStep === idx ? "text-[#1e6dff]" : "text-[var(--text-muted)]"}`}>
                     {s.number}
                   </span>
                   <div className="w-8 h-8 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center">
@@ -150,7 +150,7 @@ export default function MethodologySection() {
             
             {/* Step Left Detail Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7] text-xs font-extrabold uppercase tracking-widest mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff] text-xs font-extrabold uppercase tracking-widest mb-4">
                 <span>Passo {steps[activeStep].number}</span> • <span>{steps[activeStep].subtitle}</span>
               </div>
 
@@ -176,7 +176,7 @@ export default function MethodologySection() {
 
               <a
                 href="#contato"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#7c3aed]/25 hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#1e6dff]/25 hover:shadow-lg hover:-translate-y-0.5 transition-all"
               >
                 <span>Solicitar Diagnóstico</span>
                 <FaArrowRight />
@@ -197,7 +197,7 @@ export default function MethodologySection() {
                 <div className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)]">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Evolução do Processo</span>
-                    <span className="text-[#7c3aed]">{(activeStep + 1) * 25}%</span>
+                    <span className="text-[#1e6dff]">{(activeStep + 1) * 25}%</span>
                   </div>
                   <div className="w-full bg-[var(--bg-main)] h-2 rounded-full overflow-hidden">
                     <motion.div
@@ -205,7 +205,7 @@ export default function MethodologySection() {
                       initial={{ width: 0 }}
                       animate={{ width: `${(activeStep + 1) * 25}%` }}
                       transition={{ duration: 0.8 }}
-                      className="h-full bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]"
+                      className="h-full bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]"
                     />
                   </div>
                 </div>

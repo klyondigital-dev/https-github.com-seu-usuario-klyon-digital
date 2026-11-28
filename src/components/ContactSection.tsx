@@ -63,7 +63,7 @@ export default function ContactSection() {
   return (
     <section id="contato" className="py-24 bg-[var(--bg-main)] border-t border-[var(--border-color)] relative">
       {/* Background Lights (Purple & Blue) */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#7c3aed]/15 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#1e6dff]/15 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 relative z-10">
         
@@ -72,13 +72,13 @@ export default function ContactSection() {
           {/* Left Column: Offer details & Value Proposition */}
           <div className="lg:col-span-5 text-left">
             <AnimatedSection>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7] text-xs font-extrabold uppercase tracking-widest mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff] text-xs font-extrabold uppercase tracking-widest mb-4">
                 <FaRocket /> Diagnóstico 100% Gratuito
               </div>
 
               <h2 className="text-3xl sm:text-5xl font-extrabold font-heading mb-6 leading-tight">
                 Pronto Para Escalar Suas{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]">
                   Vendas no Digital?
                 </span>
               </h2>
@@ -89,7 +89,7 @@ export default function ContactSection() {
 
               {/* What happens next box */}
               <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color)] space-y-4 mb-8">
-                <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#7c3aed]">
+                <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#1e6dff]">
                   O que está incluso no seu diagnóstico gratuito:
                 </h3>
 
@@ -133,7 +133,7 @@ export default function ContactSection() {
                 </div>
                 <span>•</span>
                 <div className="flex items-center gap-1.5">
-                  <FaClock size={14} className="text-[#7c3aed]" /> <span>Atendimento Rápido</span>
+                  <FaClock size={14} className="text-[#1e6dff]" /> <span>Atendimento Rápido</span>
                 </div>
               </div>
             </AnimatedSection>
@@ -162,7 +162,7 @@ export default function ContactSection() {
                       Redirecionando você diretamente para o WhatsApp do nosso especialista estratégico...
                     </p>
 
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#7c3aed] bg-[#7c3aed]/10 px-4 py-2 rounded-full border border-[#7c3aed]/30">
+                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1e6dff] bg-[#1e6dff]/10 px-4 py-2 rounded-full border border-[#1e6dff]/30">
                       <FaWhatsapp size={18} /> Redirecionando em instantes...
                     </div>
                   </motion.div>
@@ -171,7 +171,7 @@ export default function ContactSection() {
                     
                     {/* Step 1: Select Main Goal */}
                     <div>
-                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#7c3aed] mb-3">
+                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#1e6dff] mb-3">
                         1. Qual é o objetivo principal da sua empresa?
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -182,13 +182,13 @@ export default function ContactSection() {
                             onClick={() => setGoal(g)}
                             className={`p-3.5 rounded-xl border text-left text-xs font-bold transition-all ${
                               goal === g
-                                ? "bg-gradient-to-r from-[#7c3aed]/15 to-[#0ea5e9]/15 border-[#7c3aed] text-[var(--text-primary)] shadow-sm"
+                                ? "bg-gradient-to-r from-[#1e6dff]/15 to-[#19c6ff]/15 border-[#1e6dff] text-[var(--text-primary)] shadow-sm"
                                 : "bg-[var(--bg-main)] border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--text-muted)]"
                             }`}
                           >
                             <span className="flex items-center justify-between">
                               <span>{g}</span>
-                              {goal === g && <FaCheck className="text-[#7c3aed]" />}
+                              {goal === g && <FaCheck className="text-[#1e6dff]" />}
                             </span>
                           </button>
                         ))}
@@ -197,7 +197,7 @@ export default function ContactSection() {
 
                     {/* Step 2: Select Budget Range */}
                     <div>
-                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#7c3aed] mb-3">
+                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#1e6dff] mb-3">
                         2. Quanto pretende investir mensalmente em anúncios?
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -208,13 +208,13 @@ export default function ContactSection() {
                             onClick={() => setBudget(b)}
                             className={`p-3.5 rounded-xl border text-left text-xs font-bold transition-all ${
                               budget === b
-                                ? "bg-gradient-to-r from-[#7c3aed]/15 to-[#0ea5e9]/15 border-[#7c3aed] text-[var(--text-primary)] shadow-sm"
+                                ? "bg-gradient-to-r from-[#1e6dff]/15 to-[#19c6ff]/15 border-[#1e6dff] text-[var(--text-primary)] shadow-sm"
                                 : "bg-[var(--bg-main)] border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--text-muted)]"
                             }`}
                           >
                             <span className="flex items-center justify-between">
                               <span>{b}</span>
-                              {budget === b && <FaCheck className="text-[#7c3aed]" />}
+                              {budget === b && <FaCheck className="text-[#1e6dff]" />}
                             </span>
                           </button>
                         ))}
@@ -223,7 +223,7 @@ export default function ContactSection() {
 
                     {/* Step 3: Contact Details */}
                     <div>
-                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#7c3aed] mb-3">
+                      <label className="block text-xs font-extrabold uppercase tracking-widest text-[#1e6dff] mb-3">
                         3. Seus dados de contato profissional:
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -236,7 +236,7 @@ export default function ContactSection() {
                               value={name}
                               onChange={(e) => setName(e.target.value)}
                               placeholder="Seu Nome Completo *"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed] transition-colors"
+                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#1e6dff] transition-colors"
                             />
                           </div>
                         </div>
@@ -249,7 +249,7 @@ export default function ContactSection() {
                               value={company}
                               onChange={(e) => setCompany(e.target.value)}
                               placeholder="Nome da sua Empresa"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed] transition-colors"
+                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#1e6dff] transition-colors"
                             />
                           </div>
                         </div>
@@ -263,7 +263,7 @@ export default function ContactSection() {
                               value={whatsapp}
                               onChange={(e) => setWhatsapp(e.target.value)}
                               placeholder="WhatsApp com DDD *"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed] transition-colors"
+                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#1e6dff] transition-colors"
                             />
                           </div>
                         </div>
@@ -276,7 +276,7 @@ export default function ContactSection() {
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="E-mail Profissional"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed] transition-colors"
+                              className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#1e6dff] transition-colors"
                             />
                           </div>
                         </div>
@@ -286,7 +286,7 @@ export default function ContactSection() {
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      className="w-full py-4 px-8 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-[#7c3aed]/30 hover:shadow-xl hover:shadow-[#7c3aed]/45 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 group"
+                      className="w-full py-4 px-8 rounded-2xl bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-[#1e6dff]/30 hover:shadow-xl hover:shadow-[#1e6dff]/45 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 group"
                     >
                       <FaRocket className="group-hover:rotate-12 transition-transform" />
                       <span>Agendar Diagnóstico Gratuito Agora</span>

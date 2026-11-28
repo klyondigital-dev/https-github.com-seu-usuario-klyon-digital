@@ -15,7 +15,7 @@ import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen flex flex-col selection:bg-[#7c3aed] selection:text-white">
+    <div className="relative min-h-screen flex flex-col selection:bg-[#1e6dff] selection:text-white">
       {/* Navigation Bar */}
       <Navbar />
 

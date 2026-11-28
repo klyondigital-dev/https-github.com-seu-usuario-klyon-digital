@@ -2,18 +2,18 @@
 
 @layer base {
   :root {
-    --bg-main: #070612;
-    --bg-card: #0e0c1f;
-    --bg-card-hover: #16132e;
+    --bg-main: #050a14;
+    --bg-card: #0a1426;
+    --bg-card-hover: #0f1d36;
     --text-primary: #ffffff;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
-    --border-color: rgba(157, 78, 221, 0.15);
-    --accent-purple: #7c3aed;
-    --accent-purple-glow: rgba(124, 58, 237, 0.35);
-    --accent-blue: #0ea5e9;
-    --accent-blue-glow: rgba(14, 165, 233, 0.35);
-    --header-bg: rgba(7, 6, 18, 0.85);
+    --border-color: rgba(30, 109, 255, 0.15);
+    --accent-purple: #1e6dff;
+    --accent-purple-glow: rgba(30, 109, 255, 0.35);
+    --accent-blue: #19c6ff;
+    --accent-blue-glow: rgba(25, 198, 255, 0.35);
+    --header-bg: rgba(5, 10, 20, 0.85);
   }
 
   .light {
@@ -23,9 +23,9 @@
     --text-primary: #0f172a;
     --text-secondary: #475569;
     --text-muted: #94a3b8;
-    --border-color: rgba(124, 58, 237, 0.12);
-    --accent-purple: #7c3aed;
-    --accent-purple-glow: rgba(124, 58, 237, 0.2);
+    --border-color: rgba(30, 109, 255, 0.12);
+    --accent-purple: #1e6dff;
+    --accent-purple-glow: rgba(30, 109, 255, 0.2);
     --accent-blue: #0284c7;
     --accent-blue-glow: rgba(2, 132, 199, 0.2);
     --header-bg: rgba(248, 250, 252, 0.85);
@@ -84,10 +84,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7c3aed;
+  background: #1e6dff;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0ea5e9;
+  background: #19c6ff;
 }

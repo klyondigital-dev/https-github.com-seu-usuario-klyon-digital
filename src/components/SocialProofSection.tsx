@@ -10,7 +10,7 @@ export default function SocialProofSection() {
     {
       name: "Meta Ads",
       desc: "Anúncios no Facebook & Instagram",
-      icon: <FaMeta size={36} className="text-[#0ea5e9]" />,
+      icon: <FaMeta size={36} className="text-[#19c6ff]" />,
       badge: "Anúncios & Tráfego",
     },
     {
@@ -35,12 +35,12 @@ export default function SocialProofSection() {
 
   const pillars = [
     {
-      icon: <FaBullseye size={22} className="text-[#7c3aed]" />,
+      icon: <FaBullseye size={22} className="text-[#1e6dff]" />,
       title: "Tráfego Cirúrgico",
       desc: "Segmentação avançada para atingir apenas pessoas com intenção real de compra.",
     },
     {
-      icon: <FaRobot size={22} className="text-[#0ea5e9]" />,
+      icon: <FaRobot size={22} className="text-[#19c6ff]" />,
       title: "Automação & WhatsApp",
       desc: "Fluxos de atendimento instantâneo para não perder nenhum lead qualificado.",
     },
@@ -57,7 +57,7 @@ export default function SocialProofSection() {
         
         {/* Section Title */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#7c3aed] mb-2 block">
+          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
             Ecossistema de Performance
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold font-heading">
@@ -72,15 +72,15 @@ export default function SocialProofSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {platforms.map((p, idx) => (
             <AnimatedSection key={idx} delay={0.1 * idx}>
-              <div className="glass-panel p-6 rounded-3xl border border-[var(--border-color)] hover:border-[#7c3aed]/50 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden h-full flex flex-col justify-between text-center items-center">
+              <div className="glass-panel p-6 rounded-3xl border border-[var(--border-color)] hover:border-[#1e6dff]/50 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden h-full flex flex-col justify-between text-center items-center">
                 {/* Glow highlight */}
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#7c3aed]/10 to-transparent rounded-bl-full pointer-events-none group-hover:scale-125 transition-transform" />
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#1e6dff]/10 to-transparent rounded-bl-full pointer-events-none group-hover:scale-125 transition-transform" />
 
                 <div className="w-16 h-16 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center mb-5 shadow-inner group-hover:scale-110 transition-transform">
                   {p.icon}
                 </div>
 
-                <h3 className="text-lg font-extrabold font-heading text-[var(--text-primary)] mb-1 group-hover:text-[#7c3aed] transition-colors">
+                <h3 className="text-lg font-extrabold font-heading text-[var(--text-primary)] mb-1 group-hover:text-[#1e6dff] transition-colors">
                   {p.name}
                 </h3>
 
@@ -88,7 +88,7 @@ export default function SocialProofSection() {
                   {p.desc}
                 </p>
 
-                <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7] mt-auto">
+                <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff] mt-auto">
                   {p.badge}
                 </span>
               </div>

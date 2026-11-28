@@ -9,7 +9,7 @@ export default function HeroSection() {
   return (
     <section id="hero" className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-12 overflow-hidden">
       {/* Background Ambient Glow Lights (Purple & Blue) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#7c3aed]/20 to-[#0ea5e9]/20 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#1e6dff]/20 to-[#19c6ff]/20 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
         
@@ -17,9 +17,9 @@ export default function HeroSection() {
         <div className="lg:col-span-7 text-left">
           <AnimatedSection>
             {/* Top pill badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#7c3aed]/30 bg-[#7c3aed]/10 mb-6 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#7c3aed] animate-pulse" />
-              <span className="text-[#a855f7] text-xs font-extrabold tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#1e6dff]/30 bg-[#1e6dff]/10 mb-6 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#1e6dff] animate-pulse" />
+              <span className="text-[#19c6ff] text-xs font-extrabold tracking-widest uppercase">
                 Aceleradora de Alta Performance
               </span>
             </div>
@@ -27,7 +27,7 @@ export default function HeroSection() {
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-[1.1] mb-6 text-wrap">
               Sua Empresa Parou de Crescer?{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#0ea5e9]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] via-[#19c6ff] to-[#19c6ff]">
                 Nós Escalamos Suas Vendas.
               </span>
             </h1>
@@ -67,7 +67,7 @@ export default function HeroSection() {
               {/* Main Prominent CTA Button in Purple/Blue Gradient */}
               <a
                 href="#contato"
-                className="group relative inline-flex items-center justify-center px-8 py-4 font-extrabold text-white text-base transition-all duration-300 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] hover:shadow-[0_0_30px_rgba(124,58,237,0.45)] hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative inline-flex items-center justify-center px-8 py-4 font-extrabold text-white text-base transition-all duration-300 rounded-2xl bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] hover:shadow-[0_0_30px_rgba(30, 109, 255,0.45)] hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span className="relative flex items-center gap-3 tracking-wide">
                   <FaRocket className="text-purple-200" />
@@ -79,7 +79,7 @@ export default function HeroSection() {
               {/* Secondary CTA */}
               <a
                 href="#servicos"
-                className="inline-flex items-center justify-center px-6 py-4 font-bold text-xs tracking-wider uppercase text-[var(--text-primary)] border border-[var(--border-color)] bg-[var(--bg-card)] rounded-2xl hover:border-[#7c3aed]/40 transition-all duration-300"
+                className="inline-flex items-center justify-center px-6 py-4 font-bold text-xs tracking-wider uppercase text-[var(--text-primary)] border border-[var(--border-color)] bg-[var(--bg-card)] rounded-2xl hover:border-[#1e6dff]/40 transition-all duration-300"
               >
                 Conhecer Soluções
               </a>

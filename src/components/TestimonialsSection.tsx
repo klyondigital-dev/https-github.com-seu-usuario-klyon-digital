@@ -38,12 +38,12 @@ export default function TestimonialsSection() {
         
         {/* Header Title */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#7c3aed] mb-2 block">
+          <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
             Depoimentos Reais & Casos Práticos
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold font-heading">
             O Que Dizem Quem Já{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] to-[#19c6ff]">
               Trabalha Conosco
             </span>
           </h2>
@@ -56,8 +56,8 @@ export default function TestimonialsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {testimonials.map((item, index) => (
             <AnimatedSection key={index} delay={0.1 * index}>
-              <div className="glass-panel p-8 rounded-3xl border border-[var(--border-color)] relative h-full flex flex-col justify-between hover:border-[#7c3aed]/50 transition-all duration-300 group hover:-translate-y-1">
-                <FaQuoteLeft className="text-[#7c3aed]/15 text-5xl absolute top-6 right-6 z-0 group-hover:scale-110 group-hover:text-[#7c3aed]/30 transition-all duration-300" />
+              <div className="glass-panel p-8 rounded-3xl border border-[var(--border-color)] relative h-full flex flex-col justify-between hover:border-[#1e6dff]/50 transition-all duration-300 group hover:-translate-y-1">
+                <FaQuoteLeft className="text-[#1e6dff]/15 text-5xl absolute top-6 right-6 z-0 group-hover:scale-110 group-hover:text-[#1e6dff]/30 transition-all duration-300" />
 
                 <div>
                   {/* Star rating */}
@@ -77,10 +77,10 @@ export default function TestimonialsSection() {
                 <div className="flex items-center justify-between border-t border-[var(--border-color)] pt-5 relative z-10 mt-auto">
                   <div>
                     <h3 className="font-extrabold text-sm text-[var(--text-primary)]">{item.name}</h3>
-                    <p className="text-xs text-[#7c3aed] font-medium">{item.role}</p>
+                    <p className="text-xs text-[#1e6dff] font-medium">{item.role}</p>
                   </div>
 
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#a855f7]">
+                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#1e6dff]/10 border border-[#1e6dff]/30 text-[#19c6ff]">
                     {item.results}
                   </span>
                 </div>
