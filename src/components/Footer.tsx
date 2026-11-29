@@ -3,6 +3,7 @@
 import React from "react";
 import { FaInstagram, FaWhatsapp, FaArrowUp, FaEnvelope } from "react-icons/fa6";
 import KlyonLogo from "./KlyonLogo";
+import { LOCAL_PAGES } from "@/lib/localPages";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -72,11 +73,22 @@ export default function Footer() {
             Navegação Rápida
           </h4>
           <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
-            <li><a href="#hero" className="hover:text-[#1e6dff] transition-colors">Início</a></li>
-            <li><a href="#social-proof" className="hover:text-[#1e6dff] transition-colors">Plataformas Dominadas</a></li>
-            <li><a href="#servicos" className="hover:text-[#1e6dff] transition-colors">Nossos Serviços</a></li>
-            <li><a href="#metodo" className="hover:text-[#1e6dff] transition-colors">Metodologia 4 Passos</a></li>
-            <li><a href="#contato" className="hover:text-[#1e6dff] transition-colors">Diagnóstico Gratuito</a></li>
+            <li><a href="/#hero" className="hover:text-[#1e6dff] transition-colors">Início</a></li>
+            <li><a href="/#social-proof" className="hover:text-[#1e6dff] transition-colors">Plataformas Dominadas</a></li>
+            <li><a href="/#servicos" className="hover:text-[#1e6dff] transition-colors">Nossos Serviços</a></li>
+            <li><a href="/#metodo" className="hover:text-[#1e6dff] transition-colors">Metodologia 4 Passos</a></li>
+            <li><a href="/#contato" className="hover:text-[#1e6dff] transition-colors">Diagnóstico Gratuito</a></li>
+          </ul>
+
+          <h4 className="font-extrabold text-[var(--text-primary)] uppercase tracking-wider text-xs mt-8 mb-4">
+            Montes Claros (MG)
+          </h4>
+          <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
+            {LOCAL_PAGES.map((p) => (
+              <li key={p.slug}>
+                <a href={`/${p.slug}/`} className="hover:text-[#1e6dff] transition-colors">{p.keyword}</a>
+              </li>
+            ))}
           </ul>
         </div>
 

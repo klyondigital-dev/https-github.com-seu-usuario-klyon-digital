@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/ThemeContext";
 import "./globals.css";
+import { CIDADES } from "@/lib/localPages";
 
 const space = Space_Grotesk({
   variable: "--font-space",
@@ -17,8 +18,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://klyondigital.com.br"),
   applicationName: "Klyon Digital",
-  title: "Klyon Digital | Aceleradora de Resultados e Tráfego Pago",
-  description: "Agência de Marketing Digital especializada em Tráfego pago, Social Media, Criação de Sites e Automações com foco extremo em conversão e previsibilidade de vendas.",
+  title: "Klyon Digital | Agência de Marketing Digital em Montes Claros (MG)",
+  description: "Agência de marketing digital em Montes Claros (MG): tráfego pago, criação de sites, Google Meu Negócio, redes sociais e automações para empresas do Norte de Minas.",
   keywords: ["Tráfego Pago", "Gestão de Tráfego", "Agência de Marketing", "Criação de Sites", "Landing Pages", "Social Media", "Klyon Digital", "Automação de Vendas"],
   authors: [{ name: "Klyon Digital" }],
   creator: "Klyon Digital",
@@ -112,7 +113,7 @@ export default function RootLayout({
               "+5538997368504"
             ],
             "email": "klyondigital@gmail.com",
-            "description": "Agência de marketing de alta performance especializada em tráfego pago, criação de sites, landing pages e automações de vendas.",
+            "description": "Agência de marketing digital de Montes Claros (MG) especializada em tráfego pago, criação de sites, landing pages, Google Meu Negócio, redes sociais e automações de vendas.",
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "BR",
@@ -120,10 +121,8 @@ export default function RootLayout({
               "addressRegion": "MG"
             },
             "areaServed": [
-              {
-                "@type": "Country",
-                "name": "Brazil"
-              }
+              ...CIDADES.map((c) => ({ "@type": "City", "name": `${c}, MG` })),
+              { "@type": "Country", "name": "Brazil" }
             ],
             "knowsAbout": [
               "Tráfego Pago",

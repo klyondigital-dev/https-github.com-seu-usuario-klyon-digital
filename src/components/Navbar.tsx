@@ -42,11 +42,11 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links (PT-BR) */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-bold tracking-wider uppercase">
-          <a href="#hero" className="hover:text-[#1e6dff] transition-colors py-1">Início</a>
-          <a href="#social-proof" className="hover:text-[#1e6dff] transition-colors py-1">Plataformas</a>
-          <a href="#servicos" className="hover:text-[#1e6dff] transition-colors py-1">Serviços</a>
-          <a href="#metodo" className="hover:text-[#1e6dff] transition-colors py-1">Metodologia</a>
-          <a href="#contato" className="hover:text-[#1e6dff] transition-colors py-1">Contato</a>
+          <a href="/#hero" className="hover:text-[#1e6dff] transition-colors py-1">Início</a>
+          <a href="/#social-proof" className="hover:text-[#1e6dff] transition-colors py-1">Plataformas</a>
+          <a href="/#servicos" className="hover:text-[#1e6dff] transition-colors py-1">Serviços</a>
+          <a href="/#metodo" className="hover:text-[#1e6dff] transition-colors py-1">Metodologia</a>
+          <a href="/#contato" className="hover:text-[#1e6dff] transition-colors py-1">Contato</a>
         </nav>
 
         {/* Action Controls: Theme Switcher + CTA Button */}
@@ -72,7 +72,7 @@ export default function Navbar() {
 
           {/* Primary CTA Header Button in Purple & Blue Gradient */}
           <a
-            href="#contato"
+            href="/#contato"
             className="group relative inline-flex items-center gap-2 bg-gradient-to-r from-[#1e6dff] to-[#19c6ff] text-white px-6 py-2.5 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(30, 109, 255,0.45)] hover:-translate-y-0.5"
           >
             <span>Diagnóstico Gratuito</span>
@@ -111,11 +111,11 @@ export default function Navbar() {
         className="md:hidden overflow-hidden glass-header border-b border-[var(--border-color)]"
       >
         <nav className="flex flex-col items-center gap-5 py-6 text-sm font-bold tracking-wider uppercase">
-          <a href="#hero" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Início</a>
-          <a href="#social-proof" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Plataformas</a>
-          <a href="#servicos" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Serviços</a>
-          <a href="#metodo" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Metodologia</a>
-          <a href="#contato" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Contato</a>
+          <a href="/#hero" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Início</a>
+          <a href="/#social-proof" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Plataformas</a>
+          <a href="/#servicos" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Serviços</a>
+          <a href="/#metodo" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Metodologia</a>
+          <a href="/#contato" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Contato</a>
 
           <a
             href={whatsappUrl}
