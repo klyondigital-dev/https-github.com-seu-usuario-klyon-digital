@@ -20,12 +20,15 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#1e6dff]/30 bg-[#1e6dff]/10 mb-6 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#1e6dff] animate-pulse" />
               <span className="text-[#19c6ff] text-xs font-extrabold tracking-widest uppercase">
-                Aceleradora de Alta Performance
+                Montes Claros (MG) · Norte de Minas · Todo o Brasil
               </span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-[1.1] mb-6 text-wrap">
+              <span className="block text-base sm:text-lg lg:text-xl font-bold tracking-normal text-[var(--text-secondary)] mb-3">
+                Agência de Marketing Digital em Montes Claros
+              </span>
               Sua Empresa Parou de Crescer?{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e6dff] via-[#19c6ff] to-[#19c6ff]">
                 Nós Escalamos Suas Vendas.
@@ -35,7 +38,7 @@ export default function HeroSection() {
 
           <AnimatedSection delay={0.15}>
             <p className="text-base sm:text-lg lg:text-xl text-[var(--text-secondary)] font-normal max-w-[54ch] leading-relaxed mb-8">
-              Desenvolvemos estratégias completas de tráfego pago, funis de conversão cirúrgicos e automação inteligente para multiplicar a aquisição de clientes qualificados.
+              Tráfego pago, criação de sites, SEO, Google Meu Negócio e automação de WhatsApp trabalhando juntos para multiplicar a aquisição de clientes qualificados.
             </p>
           </AnimatedSection>
 

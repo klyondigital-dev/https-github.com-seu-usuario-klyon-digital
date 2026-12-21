@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   applicationName: "Klyon Digital",
   title: "Klyon Digital | Agência de Marketing Digital em Montes Claros (MG)",
   description: "Agência de marketing digital em Montes Claros (MG): tráfego pago, criação de sites, Google Meu Negócio, redes sociais e automações para empresas do Norte de Minas.",
-  keywords: ["Tráfego Pago", "Gestão de Tráfego", "Agência de Marketing", "Criação de Sites", "Landing Pages", "Social Media", "Klyon Digital", "Automação de Vendas"],
+  keywords: ["agência de marketing digital Montes Claros", "criação de sites Montes Claros", "tráfego pago", "gestão de tráfego", "SEO", "Google Meu Negócio", "landing pages", "social media", "automação de WhatsApp", "marketing para clínicas", "marketing jurídico", "Klyon Digital"],
   authors: [{ name: "Klyon Digital" }],
   creator: "Klyon Digital",
   openGraph: {
@@ -133,7 +133,11 @@ export default function RootLayout({
               "Landing Pages",
               "Social Media",
               "Marketing Digital",
-              "Automação de Vendas"
+              "Automação de Vendas",
+              "SEO",
+              "Google Meu Negócio",
+              "Marketing jurídico",
+              "Marketing para clínicas"
             ],
             "sameAs": [
               "https://www.instagram.com/klyondigital"
@@ -164,6 +168,9 @@ export default function RootLayout({
                     "name": "Automações e CRM"
                   }
                 }
+                ,{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO e otimização para o Google" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Google Meu Negócio e SEO local" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestão de redes sociais" } }
               ]
             }
           }) }} />

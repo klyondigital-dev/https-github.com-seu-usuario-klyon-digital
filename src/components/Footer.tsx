@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
 
           <p className="text-sm text-[var(--text-secondary)] max-w-sm mb-6 leading-relaxed">
-            Aceleradora de alta performance especializada em tráfego pago, funis de conversão e automações para empresas que buscam escala previsível.
+            Agência de marketing digital em Montes Claros (MG) especializada em tráfego pago, criação de sites, SEO, Google Meu Negócio e automação de WhatsApp. Atendemos o Norte de Minas e todo o Brasil.
           </p>
 
           <div className="flex gap-3">
@@ -77,11 +77,12 @@ export default function Footer() {
             <li><a href="/#social-proof" className="hover:text-[#1e6dff] transition-colors">Plataformas Dominadas</a></li>
             <li><a href="/#servicos" className="hover:text-[#1e6dff] transition-colors">Nossos Serviços</a></li>
             <li><a href="/#metodo" className="hover:text-[#1e6dff] transition-colors">Metodologia 4 Passos</a></li>
+            <li><a href="/blog/" className="hover:text-[#1e6dff] transition-colors">Blog</a></li>
             <li><a href="/#contato" className="hover:text-[#1e6dff] transition-colors">Diagnóstico Gratuito</a></li>
           </ul>
 
           <h4 className="font-extrabold text-[var(--text-primary)] uppercase tracking-wider text-xs mt-8 mb-4">
-            Montes Claros (MG)
+            Serviços
           </h4>
           <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
             {LOCAL_PAGES.map((p) => (

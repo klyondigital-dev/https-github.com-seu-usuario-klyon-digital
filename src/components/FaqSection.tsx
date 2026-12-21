@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { FaChevronDown } from "react-icons/fa6";
 import AnimatedSection from "./AnimatedSection";
 
@@ -24,8 +24,26 @@ export default function FaqSection() {
     {
       question: "Como acompanho a performance das minhas campanhas?",
       answer: "Você acompanha tudo com transparência total através de relatórios e dashboards em tempo real, além de um canal direto no WhatsApp com nossa equipe técnica para alinhamentos rápidos."
+    },
+    {
+      question: "A Klyon Digital cria sites e landing pages?",
+      answer: "Sim. Criamos sites institucionais e landing pages rápidos, responsivos e otimizados para o Google, com botão de WhatsApp e rastreamento de conversões instalado."
+    },
+    {
+      question: "Vocês atendem empresas fora de Montes Claros?",
+      answer: "Sim. A Klyon Digital é de Montes Claros (MG), atende presencialmente o Norte de Minas e trabalha de forma 100% online com empresas de todo o Brasil."
     }
   ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
 
   const toggleFaq = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -33,6 +51,7 @@ export default function FaqSection() {
 
   return (
     <section className="py-24 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-4xl">
         <AnimatedSection className="text-center mb-16">
           <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#1e6dff] mb-2 block">
@@ -53,6 +72,7 @@ export default function FaqSection() {
               >
                 <button
                   onClick={() => toggleFaq(index)}
+                  aria-expanded={openIndex === index}
                   className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
                 >
                   <span className={`font-bold text-base sm:text-lg ${openIndex === index ? 'text-[#1e6dff]' : 'text-[var(--text-primary)]'}`}>
@@ -67,20 +87,18 @@ export default function FaqSection() {
                   </motion.div>
                 </button>
                 
-                <AnimatePresence>
-                  {openIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                    >
-                      <div className="px-6 pb-6 pt-2 text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-color)] mt-2">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Resposta sempre no HTML (o Google lê mesmo fechada); só a altura anima */}
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    openIndex === index ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pt-2 text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-color)] mt-2">
+                      {faq.answer}
+                    </div>
+                  </div>
+                </div>
               </div>
             </AnimatedSection>
           ))}

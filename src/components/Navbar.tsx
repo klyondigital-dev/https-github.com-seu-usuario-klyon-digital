@@ -28,7 +28,7 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 flex justify-between items-center">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
           <KlyonLogo size={44} className="text-[var(--text-primary)] group-hover:scale-105 transition-transform" />
           <div className="flex flex-col">
             <span className="text-xl sm:text-2xl font-extrabold tracking-tight font-heading">
@@ -41,11 +41,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links (PT-BR) */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-bold tracking-wider uppercase">
+        <nav className="hidden md:flex items-center gap-5 xl:gap-8 ml-6 text-xs font-bold tracking-wider uppercase">
           <a href="/#hero" className="hover:text-[#1e6dff] transition-colors py-1">Início</a>
           <a href="/#social-proof" className="hover:text-[#1e6dff] transition-colors py-1">Plataformas</a>
           <a href="/#servicos" className="hover:text-[#1e6dff] transition-colors py-1">Serviços</a>
           <a href="/#metodo" className="hover:text-[#1e6dff] transition-colors py-1">Metodologia</a>
+          <a href="/blog/" className="hover:text-[#1e6dff] transition-colors py-1">Blog</a>
           <a href="/#contato" className="hover:text-[#1e6dff] transition-colors py-1">Contato</a>
         </nav>
 
@@ -115,6 +116,7 @@ export default function Navbar() {
           <a href="/#social-proof" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Plataformas</a>
           <a href="/#servicos" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Serviços</a>
           <a href="/#metodo" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Metodologia</a>
+          <a href="/blog/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Blog</a>
           <a href="/#contato" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#1e6dff] transition-colors">Contato</a>
 
           <a

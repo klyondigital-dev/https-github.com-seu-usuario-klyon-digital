@@ -1,6 +1,4 @@
-"use client";
-
-import React from "react";
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import SocialProofSection from "@/components/SocialProofSection";
@@ -9,9 +7,14 @@ import RoiCalculatorSection from "@/components/RoiCalculatorSection";
 import MethodologySection from "@/components/MethodologySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
+import ServiceLinksSection from "@/components/ServiceLinksSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://klyondigital.com.br/" },
+};
 
 export default function Home() {
   return (
@@ -39,7 +42,10 @@ export default function Home() {
         {/* 6. Depoimentos Reais de Médicos, Advogados e Dentistas */}
         <TestimonialsSection />
 
-        {/* 7. Perguntas Frequentes (FAQ) */}
+        {/* 7. Serviços em Montes Claros + blog (links internos para SEO) */}
+        <ServiceLinksSection />
+
+        {/* 8. Perguntas Frequentes (FAQ) */}
         <FaqSection />
 
         {/* 8. Formulário Interativo de Diagnóstico Gratuito */}
