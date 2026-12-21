@@ -1,16 +1,31 @@
 import { readdir } from 'fs/promises';
+import { existsSync, readFileSync } from 'fs';
 import { join, relative, posix } from 'path';
 import { Client } from 'ssh2';
 
+// Credenciais ficam em .env.deploy (ignorado pelo Git), nunca no código.
+// Formato: DEPLOY_HOST=..., DEPLOY_PORT=..., DEPLOY_USER=..., DEPLOY_PASSWORD=..., DEPLOY_REMOTE_DIR=...
+if (existsSync('.env.deploy')) {
+  for (const line of readFileSync('.env.deploy', 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  }
+}
+const need = ['DEPLOY_HOST', 'DEPLOY_PORT', 'DEPLOY_USER', 'DEPLOY_PASSWORD', 'DEPLOY_REMOTE_DIR'].filter((k) => !process.env[k]);
+if (need.length) {
+  console.error(`Faltam variáveis de deploy: ${need.join(', ')} (crie o arquivo .env.deploy)`);
+  process.exit(1);
+}
+
 const config = {
-  host: '212.85.9.35',
-  port: 65002,
-  username: 'u833179932',
-  password: 'b172026_B',
+  host: process.env.DEPLOY_HOST,
+  port: Number(process.env.DEPLOY_PORT),
+  username: process.env.DEPLOY_USER,
+  password: process.env.DEPLOY_PASSWORD,
 };
 
 const LOCAL_DIR = './out';
-const REMOTE_DIR = '/home/u833179932/domains/klyondigital.com.br/public_html';
+const REMOTE_DIR = process.env.DEPLOY_REMOTE_DIR;
 
 async function getAllFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
