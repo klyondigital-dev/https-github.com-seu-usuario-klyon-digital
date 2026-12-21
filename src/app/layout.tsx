@@ -42,6 +42,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // Verificação de propriedade no Google Search Console (não remover)
+  verification: {
+    google: "7nvGOOGwf9QHrLiDDHUGpEFIrXydvY_zWccXKrMw9EY",
+  },
 };
 
 export default function RootLayout({
